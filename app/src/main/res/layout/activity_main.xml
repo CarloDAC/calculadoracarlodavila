@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/fondo"
+    tools:context=".MainActivity">
+ <View
+     android:layout_width="match_parent"
+     android:layout_height="wrap_content"
+     android:layout_weight="1"/>
+   <TextView
+        android:id="@+id/resultados"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="0"
+       android:textSize="70dp"
+        android:textColor="@color/white"
+        />
+ <GridLayout
+     android:layout_width="match_parent"
+     android:layout_height="wrap_content"
+     android:layout_gravity="bottom"
+     android:columnCount="4"
+     android:orientation="horizontal"
+     android:padding="10dp"
+     android:rowCount="5">
+
+  <Button
+      android:id="@+id/porcentaje"
+      android:layout_marginBottom="10dp"
+      android:layout_marginLeft="10dp"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="%"
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/num0"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="10dp"
+      android:layout_marginLeft="10dp"
+      android:text="0"
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/decimal"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="10dp"
+      android:layout_marginLeft="10dp"
+      android:text="."
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/resultado"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="10dp"
+      android:layout_marginLeft="10dp"
+      android:text="="
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/num1"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="10dp"
+      android:text="1"
+      android:layout_marginLeft="10dp"
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/num2"
+      android:layout_width="wrap_content"
+      android:layout_marginBottom="10dp"
+      android:layout_marginLeft="10dp"
+      android:layout_height="wrap_content"
+      android:text="2"
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/num3"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="10dp"
+      android:text="3"
+      android:layout_marginLeft="10dp"
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/sumar"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="+"
+      android:layout_marginLeft="10dp"
+      android:layout_marginBottom="10dp"
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/num4"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="4"
+      android:layout_marginLeft="10dp"
+      android:layout_marginBottom="10dp"
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/num5"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="5"
+      android:layout_marginLeft="10dp"
+      android:layout_marginBottom="10dp"
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/num6"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="6"
+      android:layout_marginLeft="10dp"
+      android:layout_marginBottom="10dp"
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/restar"
+      android:layout_marginLeft="10dp"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="-"
+      android:layout_marginBottom="10dp"
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/num7"
+      android:layout_marginBottom="10dp"
+      android:layout_marginLeft="10dp"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="7"
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/num8"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="8"
+      android:layout_marginLeft="10dp"
+      android:layout_marginBottom="10dp"
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/num9"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="9"
+      android:layout_marginLeft="10dp"
+      android:layout_marginBottom="10dp"
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/multiplicar"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="x"
+      android:layout_marginLeft="10dp"
+      android:layout_marginBottom="10dp"
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/AC"
+      android:layout_marginLeft="10dp"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="AC"
+      android:textAlignment="center"
+      android:layout_marginBottom="10dp"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/Borraruno"
+      android:layout_marginLeft="10dp"
+      android:layout_width="wrap_content"
+      android:layout_marginBottom="10dp"
+      android:layout_height="wrap_content"
+      android:text="⌫"
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
+  <Button
+      android:id="@+id/division"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="10dp"
+      android:text="/"
+      android:layout_marginLeft="10dp"
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+ </GridLayout>
+</LinearLayout>

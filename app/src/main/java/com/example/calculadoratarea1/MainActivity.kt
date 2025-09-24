@@ -11,7 +11,10 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : AppCompatActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
+        private var erroractivo: Boolean = false
+        private var primernum: Double = 0.0
+        private var operaciones: String = ""
+        override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
@@ -20,8 +23,6 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        var primernum: Double=0.0
-        var operacioncambio: String=""
         val porcentaj=findViewById<Button>(R.id.porcentaje)
         val numero0=findViewById<Button>(R.id.num0)
         val punto=findViewById<Button>(R.id.decimal)
@@ -42,59 +43,87 @@ class MainActivity : AppCompatActivity() {
         val division=findViewById<Button>(R.id.division)
         val ac=findViewById<Button>(R.id.AC)
         val borrar=findViewById<Button>(R.id.Borraruno)
+            val cambiarSigno = findViewById<Button>(R.id.cambiarSigno)
         resultado.text="0"
-        var operaciones:String=""
-        sum.setOnClickListener {
-            if (operaciones.isEmpty()) {
-                primernum = resultado.text.toString().toDoubleOrNull() ?: 0.0
+            sum.setOnClickListener {
+                if (erroractivo) return@setOnClickListener
+                val numeroActual = resultado.text.toString().toDoubleOrNull() ?: 0.0
+                if (operaciones.isNotEmpty()) {
+                    primernum = calcularParcial(primernum, numeroActual, operaciones, resultado)
+                } else {
+                    primernum = numeroActual
+                }
                 operaciones = "sum"
                 resultado.text = "0"
-            } else {
-                operaciones = "sum"
             }
-        }
-        resta.setOnClickListener {
-            if (operaciones.isEmpty()) {
-                primernum = resultado.text.toString().toDoubleOrNull() ?: 0.0
-                operaciones = "resta"
-                resultado.text = "0"
-            } else {
-                operaciones = "resta"
-            }
-        }
-        multiplicar.setOnClickListener {
-            if (operaciones.isEmpty()) {
-                primernum = resultado.text.toString().toDoubleOrNull() ?: 0.0
-                operaciones = "multiplicar"
-                resultado.text = "0"
-            } else {
-                operaciones = "multiplicar"
-            }
-        }
-        division.setOnClickListener {
-            if (operaciones.isEmpty()) {
-                primernum = resultado.text.toString().toDoubleOrNull() ?: 0.0
-                operaciones = "division"
-                resultado.text = "0"
-            } else {
-                operaciones = "division"
-            }
-        }
 
-        igual.setOnClickListener {
-            val segundoNumero = resultado.text.toString().toDoubleOrNull() ?: 0.0
-            calcular(resultado, primernum, segundoNumero, operaciones)
-            operaciones=""
-        }
-        ac.setOnClickListener {
-            resultado.text = "0"
-            operaciones=""
-        }
+            resta.setOnClickListener {
+                if (erroractivo) return@setOnClickListener
+                val numeroActual = resultado.text.toString().toDoubleOrNull() ?: 0.0
+                if (operaciones.isNotEmpty()) {
+                    primernum = calcularParcial(primernum, numeroActual, operaciones, resultado)
+                } else {
+                    primernum = numeroActual
+                }
+                operaciones = "resta"
+                resultado.text = "0"
+            }
+
+            multiplicar.setOnClickListener {
+                if (erroractivo) return@setOnClickListener
+                val numeroActual = resultado.text.toString().toDoubleOrNull() ?: 0.0
+                if (operaciones.isNotEmpty()) {
+                    primernum = calcularParcial(primernum, numeroActual, operaciones, resultado)
+                } else {
+                    primernum = numeroActual
+                }
+                operaciones = "multiplicar"
+                resultado.text = "0"
+            }
+
+            division.setOnClickListener {
+                if (erroractivo) return@setOnClickListener
+                val numeroActual = resultado.text.toString().toDoubleOrNull() ?: 0.0
+                if (operaciones.isNotEmpty()) {
+                    primernum = calcularParcial(primernum, numeroActual, operaciones, resultado)
+                } else {
+                    primernum = numeroActual
+                }
+                operaciones = "division"
+                resultado.text = "0"
+            }
+
+            igual.setOnClickListener {
+                if (erroractivo) return@setOnClickListener
+                val numeroActual = resultado.text.toString().toDoubleOrNull() ?: 0.0
+                primernum = calcularParcial(primernum, numeroActual, operaciones, resultado)
+                if (!erroractivo) {
+                    resultado.text = if (primernum % 1.0 == 0.0) primernum.toInt().toString() else primernum.toString()
+                }
+                operaciones = ""
+            }
+            cambiarSigno.setOnClickListener {
+                if (erroractivo) return@setOnClickListener
+                val texto = resultado.text.toString()
+                if (texto != "0" && texto.isNotEmpty()) {
+                    if (texto.startsWith("-")) {
+                        resultado.text = texto.substring(1)
+                    } else {
+                        resultado.text = "-$texto"
+                    }
+                }
+            }
+            ac.setOnClickListener {
+                resultado.text = "0"
+                operaciones = ""
+                erroractivo = false
+            }
         borrar.setOnClickListener {
             borrarOne(resultado)
         }
 
         numero1.setOnClickListener {
+            if (erroractivo) return@setOnClickListener
             val texto = resultado.text.toString()
             if (texto == "0") {
                 resultado.text = "1"
@@ -103,6 +132,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         numero2.setOnClickListener {
+            if (erroractivo) return@setOnClickListener
             val texto = resultado.text.toString()
             if (texto == "0") {
                 resultado.text = "2"
@@ -111,6 +141,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         numero3.setOnClickListener {
+            if (erroractivo) return@setOnClickListener
             val texto = resultado.text.toString()
             if (texto == "0") {
                 resultado.text = "3"
@@ -119,6 +150,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         numero4.setOnClickListener {
+            if (erroractivo) return@setOnClickListener
             val texto = resultado.text.toString()
             if (texto == "0") {
                 resultado.text = "4"
@@ -127,6 +159,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         numero5.setOnClickListener {
+            if (erroractivo) return@setOnClickListener
             val texto = resultado.text.toString()
             if (texto == "0") {
                 resultado.text = "5"
@@ -135,6 +168,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         numero6.setOnClickListener {
+            if (erroractivo) return@setOnClickListener
             val texto = resultado.text.toString()
             if (texto == "0") {
                 resultado.text = "6"
@@ -143,6 +177,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         numero7.setOnClickListener {
+            if (erroractivo) return@setOnClickListener
             val texto = resultado.text.toString()
             if (texto == "0") {
                 resultado.text = "7"
@@ -151,6 +186,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         numero8.setOnClickListener {
+            if (erroractivo) return@setOnClickListener
             val texto = resultado.text.toString()
             if (texto == "0") {
                 resultado.text = "8"
@@ -159,6 +195,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         numero9.setOnClickListener {
+            if (erroractivo) return@setOnClickListener
             val texto = resultado.text.toString()
             if (texto == "0") {
                 resultado.text = "9"
@@ -167,12 +204,14 @@ class MainActivity : AppCompatActivity() {
             }
         }
         numero0.setOnClickListener {
+            if (erroractivo) return@setOnClickListener
             val texto = resultado.text.toString()
             if (texto != "0") {
                 resultado.text = texto + "0"
             }
         }
         punto.setOnClickListener {
+            if (erroractivo) return@setOnClickListener
             val texto = resultado.text.toString()
             if (!texto.contains(".")) {
                 if (texto == "0") {
@@ -183,6 +222,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         porcentaj.setOnClickListener {
+            if (erroractivo) return@setOnClickListener
             val numero = resultado.text.toString().toDoubleOrNull() ?: 0.0
             val porcentaje = numero / 100
             resultado.text = if (porcentaje % 1.0 == 0.0) {
@@ -193,40 +233,40 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    fun calcular(textResultado: TextView, numero1: Double, numero2: Double, operacion: String) {
-        if (operacion == "") {
-           if (textResultado.text == "Error: no hay operación") textResultado.text="0"
-        } else {
-            val resultado = when (operacion) {
-                "sum" -> numero1 + numero2
-                "resta" -> numero1 - numero2
-                "multiplicar" -> numero1 * numero2
-                "division" -> {
-                    if (numero2 != 0.0) numero1 / numero2
-                    else {
-                        if (textResultado.text == "Error: División por 0") textResultado.text="0"
-                        return
-                    }
-                }
-                else -> {
-                    if (textResultado.text == "Operación inválida") textResultado.text="0"
-                    return
+    fun calcularParcial(numero1: Double, numero2: Double, operacion: String, resultado: TextView): Double {
+        if (operacion.isEmpty()) {
+            erroractivo = true
+            resultado.text = "Error: Sin operación"
+            return numero1
+        }
+        return when (operacion) {
+            "sum" -> numero1 + numero2
+            "resta" -> numero1 - numero2
+            "multiplicar" -> numero1 * numero2
+            "division" -> {
+                if (numero2 != 0.0) {
+                    numero1 / numero2
+                } else {
+                    erroractivo = true
+                    resultado.text = "Error: División por cero"
+                    numero1
                 }
             }
-            textResultado.text = if (resultado % 1.0 == 0.0) {
-                resultado.toInt().toString()
-            } else {
-                resultado.toString()
+            else -> {
+                erroractivo = true
+                resultado.text = "Error: Operación inválida"
+                numero1
             }
         }
     }
-private fun borrarOne(textResultado: TextView) {
+    private fun borrarOne(textResultado: TextView) {
     val texto = textResultado.text.toString()
     if (texto.isNotEmpty() && texto != "0") {
         textResultado.text = texto.substring(0, texto.length - 1)
     }
     if (textResultado.text.isEmpty()) {
-        if(textResultado.text == "Error: no hay numeros") textResultado.text="0"
+        textResultado.text = "Error: no hay numeros"
+        erroractivo=true
     }
     }
 }

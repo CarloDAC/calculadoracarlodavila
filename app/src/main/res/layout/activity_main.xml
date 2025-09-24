@@ -218,5 +218,15 @@
       android:layout_marginLeft="10dp"
       android:textAlignment="center"
       android:textColor="@color/white" />
+  <Button
+      android:id="@+id/cambiarSigno"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginBottom="10dp"
+      android:text="+/-"
+      android:layout_marginLeft="10dp"
+      android:textAlignment="center"
+      android:textColor="@color/white" />
+
  </GridLayout>
 </LinearLayout>

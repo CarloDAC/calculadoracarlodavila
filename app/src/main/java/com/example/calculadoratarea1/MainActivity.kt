@@ -195,7 +195,7 @@ class MainActivity : AppCompatActivity() {
 
     fun calcular(textResultado: TextView, numero1: Double, numero2: Double, operacion: String) {
         if (operacion == "") {
-            textResultado.text = "Error: no hay operación"
+           if (textResultado.text == "Error: no hay operación") textResultado.text="0"
         } else {
             val resultado = when (operacion) {
                 "sum" -> numero1 + numero2
@@ -204,12 +204,12 @@ class MainActivity : AppCompatActivity() {
                 "division" -> {
                     if (numero2 != 0.0) numero1 / numero2
                     else {
-                        textResultado.text = "Error: División por 0"
+                        if (textResultado.text == "Error: División por 0") textResultado.text="0"
                         return
                     }
                 }
                 else -> {
-                    textResultado.text = "Operación inválida"
+                    if (textResultado.text == "Operación inválida") textResultado.text="0"
                     return
                 }
             }
@@ -226,7 +226,7 @@ private fun borrarOne(textResultado: TextView) {
         textResultado.text = texto.substring(0, texto.length - 1)
     }
     if (textResultado.text.isEmpty()) {
-        textResultado.text = "Error: no hay numeros"
+        if(textResultado.text == "Error: no hay numeros") textResultado.text="0"
     }
     }
 }
